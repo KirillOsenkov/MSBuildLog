@@ -20,6 +20,7 @@
 <body>
     <div id="header">
         <h1>MSBuild Structured Log Viewer</h1>
+        <div id="createdBy">Created by <a href="https://osenkov.com" target="_blank">Kirill Osenkov</a></div>
     </div>
 
     <div id="toc" class="tocRoot">
@@ -42,8 +43,12 @@
         </ul>
     </div>
 
+    <h2>Download MSBuild Structured Log Viewer</h2>
+
     <div class="buttonHost">
-        <a download href="https://github.com/KirillOsenkov/MSBuildStructuredLog/releases/latest/download/MSBuildStructuredLogSetup.exe" class="bigButton">Download&nbsp;MSBuild&nbsp;Structured&nbsp;Log&nbsp;Viewer</a>
+        <a download href="https://github.com/KirillOsenkov/MSBuildStructuredLog/releases/latest/download/MSBuildStructuredLogSetup.exe" class="bigButton">Windows</a>
+        <a download href="https://github.com/KirillOsenkov/MSBuildStructuredLog/releases/latest/download/StructuredLogViewer-arm64.dmg" class="bigButton">Mac&nbsp;(arm64)</a>
+        <a download href="https://github.com/KirillOsenkov/MSBuildStructuredLog/releases/latest/download/StructuredLogViewer-x64.dmg" class="bigButton">Mac&nbsp;(x64)</a>
         <!--<a href="https://live.msbuildlog.com" class="bigButton">Open&nbsp;Online&nbsp;Structured&nbsp;Log&nbsp;Viewer</a>-->
     </div>
 
@@ -136,15 +141,36 @@
     <h2 id="commandline">Command-line help for the /bl switch</h2>
     <p>See MSBuild command-line help <span class="inlineCode">msbuild /?</span> for more information on the <span class="inlineCode">/bl</span> switch. The switch is available starting with MSBuild 15.3 (Visual Studio 2017 Update 3 or newer).</p>
     <div class="code">
-        /binaryLogger[:[LogFile=]output.binlog[;ProjectImports={None,Embed,ZipFile}]]
-        Serializes all build events to a compressed binary file.
+        -binaryLogger[:[LogFile=]output.binlog[;ProjectImports={None,Embed,ZipFile}]]
+        Serializes build events to a compressed binary file.
         By default the file is in the current directory and named
         "msbuild.binlog". The binary log is a detailed description
         of the build process that can later be used to reconstruct
         text logs and used by other analysis tools. A binary log
         is usually 10-20x smaller than the most detailed text
         diagnostic-level log, but it contains more information.
-        (Short form: /bl)
+        (Short form: -bl)
+
+        Exclude=kind[,kind...] omits the named event kinds from
+        this binary logger during builds and replay. Console and
+        other loggers are unaffected. Names are case-insensitive.
+        Specify Exclude once per logger. Selection matches exact
+        record kinds, not all derived message or warning events.
+        Build, project, target and task lifecycle events are
+        protected. Exclude both ProjectEvaluationStarted and
+        ProjectEvaluationFinished together, or neither.
+        Example: -bl:"out.binlog;Exclude=Message,Warning"
+        Filtered replay requires new output paths and does not
+        support ProjectImports=ZipFile.
+        Filtering is not redaction: embedded files are independent.
+
+        The optional LogFile specifies the path where the
+        binary log is saved. To generate a distinct log file
+        for each build, the token "{}" can be added into the
+        path, for example: LogFile=output-{}-log.binlog. Each
+        "{}" in the log path is replaced with a unique string
+        using the timestamp, running process Id and random
+        string stamp.
 
         The binary logger by default collects the source text of
         project files, including all imported projects and target
@@ -172,12 +198,12 @@
         https://aka.ms/msbuild/binlog
 
         Examples:
-        /bl
-        /bl:output.binlog
-        /bl:output.binlog;ProjectImports=None
-        /bl:output.binlog;ProjectImports=ZipFile
-        /bl:..\..\custom.binlog
-        /binaryLogger
+        -bl
+        -bl:output.binlog
+        -bl:output.binlog;ProjectImports=None
+        -bl:output.binlog;ProjectImports=ZipFile
+        -bl:..\..\custom.binlog
+        -binaryLogger
     </div>
 
     <h2 id="olderVersions">Recording a binary log with older versions of MSBuild</h2>
@@ -275,7 +301,6 @@
 
     <h2 id="sourcecode">Source code on GitHub</h2>
     <p>The MSBuild Structured Log Viewer project is open-source on GitHub at:<br /><a href="https://github.com/KirillOsenkov/MSBuildStructuredLog" target="_blank">https://github.com/KirillOsenkov/MSBuildStructuredLog</a></p>
-    <p>The Online Structured Log Viewer is open-source on GitHub at:<br /><a href="https://github.com/laurenprinn/MSBuildStructuredLog" target="_blank">https://github.com/laurenprinn/MSBuildStructuredLog</a></p>
     <p>This webpage is also open-source at:<br /><a href="https://github.com/KirillOsenkov/MSBuildLog" target="_blank">https://github.com/KirillOsenkov/MSBuildLog</a></p>
 </body>
 </html>

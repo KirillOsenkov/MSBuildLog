@@ -57,6 +57,13 @@ a {
     font-weight: 500;
 }
 
+#createdBy {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    line-height: 60px;
+}
+
 .accent {
     color: #377;
     background-color: #F0F8FF;
@@ -151,12 +158,14 @@ p {
     border-width: 1px;
     border-color: #4e9236;
     border-style: solid;
-    margin: 32px;
+    display: inline-block;
+    line-height: normal;
+    margin: 8px 12px;
 }
 
 .buttonHost {
     text-align: center;
-    margin: 62px auto;
+    margin: 44px auto;
 }
 
 #twoPanes {
@@ -259,6 +268,14 @@ p {
     text-align: left;
 }
 
+.centerAlign {
+    text-align: center;
+}
+
+.rightAlign {
+    text-align: right;
+}
+
 .code {
     font-family: Consolas, Courier New, Courier, monospace;
     font-size: small;
@@ -294,6 +311,23 @@ p {
     line-height:.9em;
     overflow:auto;
     padding:15px;
+}
+
+@media only screen and (max-width: 640px) {
+    #header:has(#createdBy) h1 {
+        margin-top: 6px;
+        line-height: 26px;
+        font-size: min(20px, calc((100vw - 90px) / 14.5));
+        white-space: nowrap;
+    }
+
+    #createdBy {
+        left: 75px;
+        right: auto;
+        top: 32px;
+        font-size: 13px;
+        line-height: 20px;
+    }
 }
 
 @media only screen and (min-width: 1300px) {
